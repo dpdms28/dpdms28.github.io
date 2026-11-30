@@ -3,220 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSS 사진 갤러리 필터링 (Pure CSS)</title>
+  <title>GYUKATSU® — ARCHIVE '26</title>
   <link rel="stylesheet" href="style.css">
-  <!-- 프리텐다드 폰트 적용 -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
 <body>
 
-  <div class="gallery-wrapper">
-    <!-- 헤더 영역 -->
-    <header class="gallery-header">
-      <span class="badge">PURE CSS ONLY</span>
-      <h1 class="title">포토 갤러리</h1>
-      <p class="subtitle">자바스크립트 없이 순수 CSS로 구현된 4×3 반응형 필터 갤러리입니다.</p>
-    </header>
+  <!-- 상단 초미니멀 에디토리얼 헤더 (3페이지 공통) -->
+  <header class="site-header">
+    <div class="header-col brand">
+      <a href="index.html">GYUKATSU®<br><span class="sub-code">/ARCHIVE '26</span></a>
+    </div>
 
-    <!-- 
-      순수 CSS 필터링의 핵심: 숨겨진 라디오 버튼들
-      라디오 버튼과 갤러리 리스트를 형제(sibling) 관계로 배치하여
-      :checked 상태에 따라 하위 형제 요소인 .gallery-item들을 선택 및 필터링합니다.
-    -->
-    <input type="radio" name="category" id="all" checked>
-    <input type="radio" name="category" id="nature">
-    <input type="radio" name="category" id="architecture">
-    <input type="radio" name="category" id="animals">
+    <div class="header-col meta">
+      <p>MEDIUM-RARE BEEF CUTLET<br>CRISPY PANKO &amp; STONE GRILL</p>
+    </div>
 
-    <!-- 필터 버튼 (라디오 버튼과 연결된 label 태그) -->
-    <nav class="filter-nav" aria-label="갤러리 카테고리 필터">
-      <label for="all" class="filter-btn">
-        <span class="icon">📁</span> 전체 (All)
-      </label>
-      <label for="nature" class="filter-btn">
-        <span class="icon">🌲</span> 자연 (Nature)
-      </label>
-      <label for="architecture" class="filter-btn">
-        <span class="icon">🏛️</span> 건축 (Architecture)
-      </label>
-      <label for="animals" class="filter-btn">
-        <span class="icon">🦊</span> 동물 (Animals)
-      </label>
+    <nav class="header-col nav-links">
+      <a href="index.html" class="active">INDEX</a>
+      <span>/</span>
+      <a href="menu.html">MENU</a>
+      <span>/</span>
+      <a href="guide.html">HOW TO EAT</a>
     </nav>
 
-    <!-- 4 × 3 갤러리 그리드 (총 12개 아이템) -->
-    <main class="gallery">
+    <div class="header-col index-num">
+      <span>[001 / 003]</span>
+    </div>
+  </header>
 
-      <!-- 01. Nature -->
-      <article class="gallery-item nature">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&h=450&q=80" alt="안개 낀 고요한 산과 숲" loading="lazy">
-            <div class="overlay">
-              <span class="tag">자연</span>
-              <h3 class="card-title">새벽 안개 속의 산맥</h3>
-              <p class="card-desc">신비로운 분위기의 숲과 웅장한 능선</p>
-            </div>
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="main-container">
+
+    <!-- 중앙 십자 그리드 & 괄호 프레임 섹션 -->
+    <section class="editorial-stage">
+      <!-- 배경 수직 타이틀 -->
+      <div class="bg-vertical-text">牛カツ</div>
+
+      <!-- 좌측 아카이브 인덱스 리스트 (hover 시 강조) -->
+      <aside class="left-index-list">
+        <p class="list-label">SELECTED CUTS</p>
+        <ul>
+          <li><a href="menu.html">01. SIRLOIN GYUKATSU</a></li>
+          <li><a href="menu.html">02. EGG YOLK IRON PLATE</a></li>
+          <li><a href="menu.html">03. WAGYU A5 SPECIAL</a></li>
+          <li><a href="guide.html">04. STONE GRILL SEARING</a></li>
+          <li><a href="guide.html">05. WASABI &amp; SOY PAIRING</a></li>
+        </ul>
+      </aside>
+
+      <!-- 중앙 거대 괄호([ ]) + 메인 달걀 노른자 규카츠 비주얼 -->
+      <div class="center-focus-box">
+        <span class="bracket left">[</span>
+        <div class="hero-image-wrap">
+          <img src="img/gyukatsu-main.png" alt="달걀 노른자가 올라간 철판 규카츠">
+          <div class="image-caption">
+            <span>FIG 01. EGG YOLK IRON PLATE</span>
+            <span>60 SEC FRY / RARE CENTER</span>
           </div>
         </div>
-      </article>
+        <span class="bracket right">]</span>
+      </div>
 
-      <!-- 02. Architecture -->
-      <article class="gallery-item architecture">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&h=450&q=80" alt="모던한 고층 빌딩 유리 외벽" loading="lazy">
-            <div class="overlay">
-              <span class="tag">건축</span>
-              <h3 class="card-title">미래형 스카이라인</h3>
-              <p class="card-desc">하늘을 비추는 현대적인 통유리 빌딩</p>
-            </div>
+      <!-- 우측 에디토리얼 설명 블록 -->
+      <aside class="right-editorial-note">
+        <p class="note-title">THE ART OF 60 SECONDS</p>
+        <p class="note-desc">
+          고온에서 단 60초간 튀겨낸 얇은 빵가루의 바삭함과 선홍빛 소고기 등심의 육즙. 
+          달궈진 철판 위 진한 달걀 노른자와 함께 즐기는 미식의 순간을 기록합니다.
+        </p>
+        <a href="menu.html" class="editorial-btn">EXPLORE MENU →</a>
+      </aside>
+    </section>
+
+    <!-- 수평 이미지 필름 스트립 -->
+    <section class="horizontal-strip-section">
+      <div class="strip-track">
+        <a href="menu.html" class="strip-item">
+          <div class="strip-img-box">
+            <img src="images/strip-01.jpg" alt="규카츠 단면">
           </div>
-        </div>
-      </article>
+          <span class="strip-code">01 / MARBLING</span>
+        </a>
 
-      <!-- 03. Animals -->
-      <article class="gallery-item animals">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&h=450&q=80" alt="호기심 가득한 고양이" loading="lazy">
-            <div class="overlay">
-              <span class="tag">동물</span>
-              <h3 class="card-title">초록 눈빛의 고양이</h3>
-              <p class="card-desc">따스한 햇살 아래 낮잠을 즐기는 순간</p>
-            </div>
+        <a href="guide.html" class="strip-item">
+          <div class="strip-img-box">
+            <img src="images/strip-02.jpg" alt="화로 굽기">
           </div>
-        </div>
-      </article>
+          <span class="strip-code">02 / STONE SEAR</span>
+        </a>
 
-      <!-- 04. Nature -->
-      <article class="gallery-item nature">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&h=450&q=80" alt="에메랄드빛 해변과 파도" loading="lazy">
-            <div class="overlay">
-              <span class="tag">자연</span>
-              <h3 class="card-title">에메랄드빛 해안선</h3>
-              <p class="card-desc">백사장과 맑고 푸른 바다의 조화</p>
-            </div>
+        <a href="menu.html" class="strip-item">
+          <div class="strip-img-box">
+            <img src="img/gyukatsu-main.png" alt="달걀 노른자 철판 규카츠">
           </div>
-        </div>
-      </article>
+          <span class="strip-code">03 / GOLDEN YOLK</span>
+        </a>
 
-      <!-- 05. Architecture -->
-      <article class="gallery-item architecture">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&h=450&q=80" alt="나선형 계단과 기하학적 건축 구조" loading="lazy">
-            <div class="overlay">
-              <span class="tag">건축</span>
-              <h3 class="card-title">기하학적 나선 계단</h3>
-              <p class="card-desc">빛과 그림자가 만들어낸 곡선의 미학</p>
-            </div>
+        <a href="guide.html" class="strip-item">
+          <div class="strip-img-box">
+            <img src="images/strip-03.jpg" alt="와사비 소스">
           </div>
-        </div>
-      </article>
+          <span class="strip-code">04 / CONDIMENTS</span>
+        </a>
 
-      <!-- 06. Animals -->
-      <article class="gallery-item animals">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&h=450&q=80" alt="들판을 달리는 활기찬 강아지" loading="lazy">
-            <div class="overlay">
-              <span class="tag">동물</span>
-              <h3 class="card-title">행복한 강아지의 미소</h3>
-              <p class="card-desc">자유롭게 푸른 잔디를 뛰노는 반려견</p>
-            </div>
+        <a href="menu.html" class="strip-item">
+          <div class="strip-img-box">
+            <img src="images/strip-04.jpg" alt="규카츠 정식">
           </div>
-        </div>
-      </article>
+          <span class="strip-code">05 / TEISHOKU SET</span>
+        </a>
+      </div>
+    </section>
 
-      <!-- 07. Nature -->
-      <article class="gallery-item nature">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&h=450&q=80" alt="햇살이 비치는 울창한 숲길" loading="lazy">
-            <div class="overlay">
-              <span class="tag">자연</span>
-              <h3 class="card-title">깊은 원시림의 산책로</h3>
-              <p class="card-desc">나뭇잎 사이로 쏟아지는 찬란한 빛내림</p>
-            </div>
-          </div>
-        </div>
-      </article>
+    <!-- 하단 초대형 타이포그래피 바 -->
+    <section class="bottom-display-typo">
+      <span class="tiny-tag">©2026</span>
+      <h1 class="giant-headline">
+        <span class="solid">crispy,</span>
+        <span class="muted">medium-rare,</span>
+        <span class="muted">gyukatsu</span>
+      </h1>
+      <span class="tiny-tag">[KYOTO / TOKYO]</span>
+    </section>
 
-      <!-- 08. Architecture -->
-      <article class="gallery-item architecture">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=600&h=450&q=80" alt="화이트 톤의 미니멀리즘 건축물" loading="lazy">
-            <div class="overlay">
-              <span class="tag">건축</span>
-              <h3 class="card-title">미니멀 화이트 파사드</h3>
-              <p class="card-desc">단순함 속에 깃든 완벽한 비례와 균형</p>
-            </div>
-          </div>
-        </div>
-      </article>
+  </main>
 
-      <!-- 09. Animals -->
-      <article class="gallery-item animals">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&fit=crop&w=600&h=450&q=80" alt="숲속에서 고요히 서있는 사슴" loading="lazy">
-            <div class="overlay">
-              <span class="tag">동물</span>
-              <h3 class="card-title">야생 숲의 파수꾼</h3>
-              <p class="card-desc">우아한 뿔과 신비로운 눈망울의 사슴</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 10. Nature -->
-      <article class="gallery-item nature">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&h=450&q=80" alt="노을빛 호수와 잔잔한 수면" loading="lazy">
-            <div class="overlay">
-              <span class="tag">자연</span>
-              <h3 class="card-title">황금빛 호수의 일몰</h3>
-              <p class="card-desc">수면에 은은하게 물드는 황혼의 색채</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 11. Architecture -->
-      <article class="gallery-item architecture">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=600&h=450&q=80" alt="고풍스러운 유럽식 대성당 아치 건축" loading="lazy">
-            <div class="overlay">
-              <span class="tag">건축</span>
-              <h3 class="card-title">클래식 고딕 아치</h3>
-              <p class="card-desc">수세기를 이어온 장인들의 석조 예술</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 12. Animals -->
-      <article class="gallery-item animals">
-        <div class="card">
-          <div class="img-box">
-            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=600&h=450&q=80" alt="귀여운 강아지의 클로즈업 사진" loading="lazy">
-            <div class="overlay">
-              <span class="tag">동물</span>
-              <h3 class="card-title">순수한 골든 리트리버</h3>
-              <p class="card-desc">바라만 보아도 마음이 따뜻해지는 눈동자</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </main>
-  </div>
+  <!-- 푸터 (3페이지 공통) -->
+  <footer class="site-footer">
+    <div>GYUKATSU ARCHIVE PROJECT</div>
+    <div>PURE HTML &amp; CSS EDITION — NO JAVASCRIPT</div>
+  </footer>
 
 </body>
 </html>
